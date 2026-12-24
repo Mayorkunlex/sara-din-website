@@ -13,16 +13,36 @@ a{color:#C889FF}a:hover{color:#E2177E}
 h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:700}
 </style>
 <style>html{scroll-behavior:smooth}</style>
+<style>
+.site-header{position:sticky;top:0;z-index:50;background:rgba(11,10,16,.95);backdrop-filter:blur(8px);max-width:1180px;margin:0 auto;padding:18px 32px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.main-nav{display:flex;gap:22px;align-items:center;font-size:15px}
+.menu-btn{display:none;width:46px;height:46px;border:1px solid #3A2C4C;border-radius:12px;background:#16131D;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.menu-btn span{display:block;width:20px;height:2px;background:#FFFFFF;border-radius:2px;transition:.25s}
+@media (max-width: 860px){
+  .site-header{padding:14px 20px}
+  .menu-btn{display:flex}
+  .main-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0B0A10;border-top:1px solid #2A2433;border-bottom:1px solid #2A2433;padding:8px 20px 20px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+  .main-nav a{padding:14px 4px;border-bottom:1px solid #2A2433;font-size:17px}
+  .main-nav a:last-child{margin-top:14px;border-bottom:0;text-align:center;padding:14px 20px}
+  .site-header.open .main-nav{display:flex}
+  .site-header.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .site-header.open .menu-btn span:nth-child(2){opacity:0}
+  .site-header.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  h1{font-size:44px !important}
+  h2{font-size:32px !important}
+}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #F5F2F8; background: #0B0A10">
 
-<header style="max-width: 1180px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<header class="site-header">
 <a href="#top" style="text-decoration: none; display: flex; flex-direction: column; gap: 2px">
 <span style="font-family: Montserrat, sans-serif; font-size: 21px; font-weight: 700; color: #FFFFFF">Shine with Sara Din</span>
 <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #B9B0C4">Presentation &amp; Presence Trainer</span>
 </a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center; font-size: 15px">
+<button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+<nav id="main-nav" class="main-nav" aria-label="Main">
 <a href="#programmes" style="text-decoration: none; color: #F5F2F8">Corporate training</a>
 <a href="#keynotes" style="text-decoration: none; color: #F5F2F8">Keynotes</a>
 <a href="#coaching" style="text-decoration: none; color: #F5F2F8">1:1 coaching</a>
@@ -186,5 +206,10 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:700}
 </footer>
 
 </div>
+<script>
+(function(){var h=document.querySelector('.site-header'),b=h.querySelector('.menu-btn');
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+h.querySelectorAll('.main-nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
+</script>
 </body>
 </html>
